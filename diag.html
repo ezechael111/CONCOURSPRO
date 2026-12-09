@@ -1,0 +1,19 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diagnostic installation</title>
+<link rel="manifest" href="manifest.json">
+<style>body{font-family:system-ui;padding:14px;max-width:520px;margin:auto;line-height:1.5}p{margin:6px 0;padding:8px;border-radius:8px;background:#eef}.ko{background:#fdd}.ok{background:#dfd}button{width:100%;padding:14px;font-size:17px;margin:8px 0}</style></head><body>
+<h2>🔎 Diagnostic installation</h2><div id="o"></div><button id="ib" style="display:none">📲 Installer l'application</button>
+<script>
+const o=document.getElementById('o'),L=(t,ok)=>{const p=document.createElement('p');p.className=ok?'ok':'ko';p.textContent=(ok?'✅ ':'❌ ')+t;o.appendChild(p)};
+let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;L("Chrome AUTORISE l'installation : touchez le bouton en bas",true);const b=document.getElementById('ib');b.style.display='block';b.onclick=()=>dp.prompt()});
+(async()=>{
+ L('Adresse en https : '+location.protocol,location.protocol=='https:');
+ let m;try{const r=await fetch('manifest.json',{cache:'no-store'});L('manifest.json : code '+r.status,r.ok);m=await r.json();
+  L('name = '+m.name+' | start_url = '+m.start_url+' | display = '+m.display,!!(m.name&&m.start_url&&m.display=='standalone'))}catch(e){L('manifest.json illisible : '+e.message,false)}
+ for(const ic of (m&&m.icons)||[]){await new Promise(res=>{const i=new Image();i.onload=()=>{const [w,h]=ic.sizes.split('x').map(Number);L(ic.src+' : taille réelle '+i.naturalWidth+'x'+i.naturalHeight+' (déclarée '+ic.sizes+')',i.naturalWidth==w&&i.naturalHeight==h);res()};i.onerror=()=>{L(ic.src+' : fichier introuvable ou image invalide',false);res()};i.src=ic.src+'?'+Date.now()})}
+ try{const r=await fetch('sw.js',{cache:'no-store'});L('sw.js : code '+r.status,r.ok)}catch(e){L('sw.js introuvable',false)}
+ try{const rg=await navigator.serviceWorker.register('sw.js');L('Service worker enregistré (portée '+rg.scope+')',true)}catch(e){L('Service worker refusé : '+e.message,false)}
+ try{const r=await fetch('index.html',{cache:'no-store'}),t=await r.text();L('index.html contient le lien manifest : '+/rel="manifest"/.test(t),/rel="manifest"/.test(t))}catch(e){L('index.html illisible',false)}
+ L('Mode installé (standalone) : '+matchMedia('(display-mode: standalone)').matches,true);
+ setTimeout(()=>{if(!dp)L("Chrome n'a PAS proposé l'installation (voir les ❌ ci-dessus, ou l'appli est déjà installée)",false)},3500);
+})();
+</script></body></html>
