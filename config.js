@@ -1,0 +1,18 @@
+// ===== CONFIGURATION : modifiez ici =====
+const CONFIG={
+ appName:"ConcoursPro",
+ receveur:"+22667200308",      // numéro Orange Money qui reçoit l'argent
+ whatsapp:"22654281672",       // WhatsApp pour demander le code
+ essaiJours:2, gratuitQCM:25,  // 25 QCM par matière pendant 2 jours
+ adminPin:"2026",              // code pour ouvrir « Ajouter des questions » (changez-le)
+ secret:"CHANGEZ-MOI-2026",    // mot secret des codes (le même dans generateur.html)
+ plans:[
+  {id:"p1",nom:"Pass 1 matière",prix:1000,n:1,bonus:5,d:"1 matière pendant 12 mois + toutes les matières pendant 5 jours"},
+  {id:"p2",nom:"Pass 3 matières",prix:2000,n:3,d:"3 matières pendant 12 mois"},
+  {id:"p3",nom:"Pass 6 matières",prix:5000,n:6,d:"6 matières pendant 12 mois"},
+  {id:"p4",nom:"Pass Complet",prix:7500,n:9,d:"Tous les contenus pendant 12 mois"}],
+ pays:[["Burkina Faso","+226"],["Côte d'Ivoire","+225"],["Mali","+223"],["Sénégal","+221"],["Niger","+227"],["Togo","+228"],["Bénin","+229"],["Guinée","+224"],["Cameroun","+237"]]
+};
+// Codes : 3 lettres + 1 chiffre, liés au compte et au pass, utilisables une seule fois
+const h53=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return 4294967296*(2097151&b)+(a>>>0)};
+const mkCode=(compte,plan,secret)=>{let n=h53((secret||CONFIG.secret)+'|'+compte+'|'+plan),c='';for(let i=0;i<3;i++){c+=String.fromCharCode(65+n%26);n=Math.floor(n/26)}return c+(n%10)};
