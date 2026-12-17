@@ -5,10 +5,10 @@ const CONFIG={
  whatsapp:"22654281672",       // WhatsApp pour demander le code
  essaiJours:2, gratuitQCM:25,  // 25 QCM par matière pendant 2 jours
  gratuits:10,                 // nombre de premiers inscrits gratuits
- adminPin:"2026",              // code pour ouvrir « Ajouter des questions » (changez-le)
+ adminPin:"EZEPRO",              // code pour ouvrir « Ajouter des questions » (changez-le)
  secret:"CHANGEZ-MOI-2026",    // mot secret des codes (le même dans generateur.html)
  plans:[
-  {id:"p1",nom:"Pass 1 matière",prix:1000,n:1,bonus:5,d:"1 matière pendant 12 mois + toutes les matières pendant 5 jours"},
+  {id:"p1",nom:"Pass 1 matière",prix:1000,n:1,bonus:5,d:"1 matière pendant 12 mois ou toutes les matières pendant 5 jours"},
   {id:"p2",nom:"Pass 3 matières",prix:2000,n:3,d:"3 matières pendant 12 mois"},
   {id:"p3",nom:"Pass 6 matières",prix:5000,n:6,d:"6 matières pendant 12 mois"},
   {id:"p4",nom:"Pass Complet",prix:7500,n:9,d:"Tous les contenus pendant 12 mois"}],
