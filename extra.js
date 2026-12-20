@@ -1,1 +1,0 @@
-const EXTRA={q:{},a:[]};
